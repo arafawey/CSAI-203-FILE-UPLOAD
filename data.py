@@ -11,3 +11,5 @@ tasks = {
     6: {"id": 6, "title": "Pick project topic", "due_date": "2026-11-10", "due_time": "", "priority": "Low", "tags": ["Setup"], "assigned_to": "Osama", "stage": "Done", "is_completed": True, "reminder": 0},
     7: {"id": 7, "title": "Draw use case diagram", "due_date": "2026-11-14", "due_time": "", "priority": "Medium", "tags": ["Docs"], "assigned_to": "Omar", "stage": "Done", "is_completed": True, "reminder": 0},
 }
+
+users = {}
