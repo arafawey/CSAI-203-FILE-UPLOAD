@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Kanban Board</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/board.css">
+    <link rel="stylesheet" href="/static/css/filters.css">
+    <link rel="stylesheet" href="/static/css/reminder.css">
+    <link rel="stylesheet" href="/static/css/activity.css">
+    <link rel="stylesheet" href="/static/css/add-button.css">
+</head>
+
+<body>
+    <h1 class="page-title">Kanban Board</h1>
+
+    <div class="app">
+        <header class="app-bar">
+            <div class="app-bar-left">
+                <span class="app-name">Team Task Board</span>
+                <a href="#" class="admin-link">Admin</a>
+            </div>
+            <div class="app-bar-right">
+                <span class="user-name">Osama Shams</span>
+                <form action="/logout" method="post"><button class="btn">Sign out</button></form>
+            </div>
+        </header>
+
+        <div class="reminder">
+            Reminder: &ldquo;Write SRS draft&rdquo; is due in 1 hour.
+        </div>
+
+        <div class="filters">
+            <input type="text" class="filter-search" placeholder="Search tasks by title">
+
+            <select class="filter-select">
+                <option>Status: All</option>
+                <option>To Do</option>
+                <option>In Progress</option>
+                <option>Done</option>
+            </select>
+
+            <select class="filter-select">
+                <option>Priority: All</option>
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+            </select>
+
+            <select class="filter-select">
+                <option>Tag: All</option>
+                <option>Docs</option>
+                <option>Backend</option>
+                <option>Frontend</option>
+                <option>Setup</option>
+            </select>
+
+            <select class="filter-select">
+                <option>Sort: Due date</option>
+                <option>Sort: Priority</option>
+                <option>Sort: Title</option>
+            </select>
+        </div>
+
+        <div class="layout">
+        <main class="board">
+            <section class="column" data-status="todo">
+                <h2 class="column-title">To Do</h2>
+
+                <article class="card">
+                    <div class="card-head">
+                        <input type="checkbox">
+                        <span class="card-title">Write SRS draft</span>
+                    </div>
+                    <p class="meta">Due Nov 28, 5:00 PM</p>
+                    <p>Priority: High</p>
+                    <span class="tag">Docs</span>
+                    <p>Assigned: Sara</p>
+                </article>
+
+                <article class="card">
+                    <div class="card-head">
+                        <input type="checkbox">
+                        <span class="card-title">Design database schema</span>
+                    </div>
+                    <p class="meta">Due Dec 1, 12:00 PM</p>
+                    <p>Priority: Medium</p>
+                    <span class="tag">Backend</span>
+                    <p>Assigned: Omar</p>
+                </article>
+
+                <article class="card">
+                    <div class="card-head">
+                        <input type="checkbox">
+                        <span class="card-title">Set up GitHub repo</span>
+                    </div>
+                    <p class="meta">No deadline</p>
+                    <p>Priority: Low</p>
+                    <span class="tag">Setup</span>
+                    <p>Assigned: Osama</p>
+                </article>
+            </section>
+
+            <section class="column" data-status="doing">
+                <h2 class="column-title">In Progress</h2>
+
+                <article class="card">
+                    <div class="card-head">
+                        <input type="checkbox">
+                        <span class="card-title">Build task board page</span>
+                    </div>
+                    <p class="meta"><strong>Overdue</strong> &middot; Nov 18, 9:00 AM</p>
+                    <p>Priority: High</p>
+                    <span class="tag">Frontend</span>
+                    <p>Assigned: Osama</p>
+                </article>
+
+                <article class="card">
+                    <div class="card-head">
+                        <input type="checkbox">
+                        <span class="card-title">Add login screen</span>
+                    </div>
+                    <p class="meta">Due Dec 2, 3:00 PM</p>
+                    <p>Priority: Medium</p>
+                    <span class="tag">Frontend</span>
+                    <p>Assigned: Sara</p>
+                </article>
+            </section>
+
+            <section class="column" data-status="done">
+                <h2 class="column-title">Done</h2>
+
+                <article class="card card-done">
+                    <div class="card-head">
+                        <input type="checkbox" checked>
+                        <span class="card-title">Pick project topic</span>
+                    </div>
+                    <p class="meta">Due Nov 10</p>
+                    <p>Priority: Low</p>
+                    <span class="tag">Setup</span>
+                    <p>Assigned: Osama</p>
+                </article>
+
+                <article class="card card-done">
+                    <div class="card-head">
+                        <input type="checkbox" checked>
+                        <span class="card-title">Draw use case diagram</span>
+                    </div>
+                    <p class="meta">Due Nov 14</p>
+                    <p>Priority: Medium</p>
+                    <span class="tag">Docs</span>
+                    <p>Assigned: Omar</p>
+                </article>
+            </section>
+        </main>
+
+        <aside class="activity">
+            <h2 class="activity-title">Recent activity</h2>
+            <ul>
+                <li>Osama moved &ldquo;Build task board page&rdquo; to In Progress</li>
+                <li>Sara created &ldquo;Add login screen&rdquo;</li>
+                <li>Omar changed the priority of &ldquo;Design database schema&rdquo;</li>
+                <li>Osama marked &ldquo;Pick project topic&rdquo; as done</li>
+            </ul>
+        </aside>
+        </div>
+    </div>
+
+    <button class="add-btn" title="Add task">+</button>
+
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html>
