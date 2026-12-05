@@ -1,0 +1,59 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0 40px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #222;
+    background: #fff;
+}
+
+.page-title {
+    font-size: 24px;
+    margin: 24px 0;
+}
+
+.app {
+    max-width: 880px;
+}
+
+.app-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 2px solid #222;
+    margin-bottom: 20px;
+}
+
+.app-bar-left,
+.app-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.app-name {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.admin-link {
+    color: #222;
+    font-size: 12px;
+}
+
+.user-name {
+    font-size: 12px;
+}
+
+.btn {
+    background: #fff;
+    border: 2px solid #222;
+    padding: 8px 12px;
+    font-size: 13px;
+    cursor: pointer;
+}

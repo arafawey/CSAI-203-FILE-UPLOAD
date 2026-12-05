@@ -1,0 +1,57 @@
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 16px;
+    padding: 0 16px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.column-title {
+    font-size: 13px;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #222;
+}
+
+.card {
+    border: 2px solid #222;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    margin: 4px 0;
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-title {
+    font-weight: bold;
+    color: #222;
+}
+
+.meta {
+    color: #777;
+}
+
+.tag {
+    display: inline-block;
+    border: 1px solid #222;
+    font-size: 11px;
+    padding: 0 4px;
+    margin: 2px 0;
+}
+
+.card-done .card-title {
+    text-decoration: line-through;
+    color: #555;
+}
