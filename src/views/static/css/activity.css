@@ -1,0 +1,20 @@
+.activity {
+    border: 2px solid #222;
+    padding: 12px;
+    align-self: start;
+}
+
+.activity-title {
+    font-size: 13px;
+    margin: 0 0 8px;
+}
+
+.activity ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.activity li {
+    font-size: 12px;
+    margin-bottom: 6px;
+}

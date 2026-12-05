@@ -1,0 +1,12 @@
+.add-btn {
+    position: fixed;
+    right: 40px;
+    bottom: 40px;
+    width: 40px;
+    height: 40px;
+    background: #222;
+    color: #fff;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
