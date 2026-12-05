@@ -1,0 +1,28 @@
+from datetime import datetime, timedelta
+from data import tasks
+
+
+def get_tasks(search=""):
+    return {task_id: task for task_id, task in tasks.items() if search.lower() in task["title"].lower()}
+
+
+def toggle_complete(task_id):
+    task = tasks[task_id]
+    task["is_completed"] = not task["is_completed"]
+    task["stage"] = "Done" if task["is_completed"] else "In Progress"
+
+
+def change_stage(task_id, stage):
+    tasks[task_id]["stage"] = stage
+    tasks[task_id]["is_completed"] = stage == "Done"
+
+
+def get_due_reminders():
+    now = datetime.now()
+    due = []
+    for task in tasks.values():
+        if task.get("reminder") and task["due_date"] and task["due_time"] and not task["is_completed"]:
+            deadline = datetime.strptime(task["due_date"] + " " + task["due_time"], "%Y-%m-%d %H:%M")
+            if deadline - timedelta(minutes=task["reminder"]) <= now < deadline:
+                due.append(task)
+    return due
