@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete task</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/delete.css">
+</head>
+
+<body class="overlay">
+    <div class="dialog">
+        <h2 class="dialog-title">Delete this task?</h2>
+        <p class="dialog-text">&ldquo;{{ task.title }}&rdquo; will be permanently removed. This cannot be undone.</p>
+
+        <form method="post" class="dialog-actions">
+            <a href="/board" class="btn">Cancel</a>
+            <button type="submit" class="btn-dark">Delete</button>
+        </form>
+    </div>
+</body>
+
+</html>
