@@ -24,16 +24,20 @@
             </div>
             <div class="app-bar-right">
                 <span class="user-name">Osama Shams</span>
-                <button class="btn">Sign out</button>
+                <form action="/logout" method="post"><button class="btn">Sign out</button></form>
             </div>
         </header>
 
+        {% for task in reminders %}
         <div class="reminder">
-            Reminder: &ldquo;Write SRS draft&rdquo; is due in 1 hour.
+            Reminder: &ldquo;{{ task.title }}&rdquo; is due at {{ task.due_time }}.
         </div>
+        {% endfor %}
 
         <div class="filters">
-            <input type="text" class="filter-search" placeholder="Search tasks by title">
+            <form method="get" action="/board">
+                <input type="text" name="search" class="filter-search" placeholder="Search tasks by title" value="{{ search }}">
+            </form>
 
             <select class="filter-select">
                 <option>Status: All</option>
@@ -66,105 +70,28 @@
 
         <div class="layout">
         <main class="board">
-            <section class="column" data-status="todo">
-                <h2 class="column-title">To Do</h2>
+            {% for stage in ["To Do", "In Progress", "Done"] %}
+            <section class="column" data-stage="{{ stage }}">
+                <h2 class="column-title">{{ stage }}</h2>
 
-                <article class="card">
+                {% for task in tasks.values() if task.stage == stage %}
+                <article class="card {% if task.is_completed %}card-done{% endif %}" draggable="true" data-id="{{ task.id }}">
                     <div class="card-head">
-                        <input type="checkbox">
-                        <span class="card-title">Write SRS draft</span>
-                    </div>
-                    <p class="meta">Due Nov 28, 5:00 PM</p>
-                    <p>Priority: High</p>
-                    <span class="tag">Docs</span>
-                    <p>Assigned: Sara</p>
-                </article>
-
-                <article class="card">
-                    <div class="card-head">
-                        <input type="checkbox">
-                        <span class="card-title">Design database schema</span>
-                    </div>
-                    <p class="meta">Due Dec 1, 12:00 PM</p>
-                    <p>Priority: Medium</p>
-                    <span class="tag">Backend</span>
-                    <p>Assigned: Omar</p>
-                </article>
-
-                <article class="card">
-                    <div class="card-head">
-                        <input type="checkbox">
-                        <span class="card-title">Set up GitHub repo</span>
-                    </div>
-                    <p class="meta">No deadline</p>
-                    <p>Priority: Low</p>
-                    <span class="tag">Setup</span>
-                    <p>Assigned: Osama</p>
-                </article>
-                {% for task in tasks.values() if task.stage =="To Do" %}
-                <article class="card">
-                    <div class="card-head">
-                        <input type="checkbox">
+                        <form method="post" action="/tasks/{{ task.id }}/complete">
+                            <input type="checkbox" onchange="this.form.submit()" {% if task.is_completed %}checked{% endif %}>
+                        </form>
                         <a href="/tasks/{{ task.id }}/edit" class="card-title">{{ task.title }}</a>
                     </div>
                     <p class="meta">{% if task.due_date %}Due {{ task.due_date }} {{ task.due_time }}{% else %}No deadline{% endif %}</p>
                     <p>Priority: {{ task.priority }}</p>
+                    {% for tag in task.tags %}
+                    <span class="tag">{{ tag }}</span>
+                    {% endfor %}
                     <p>Assigned: {{ task.assigned_to }}</p>
                 </article>
                 {% endfor %}
             </section>
-
-            <section class="column" data-status="doing">
-                <h2 class="column-title">In Progress</h2>
-
-                <article class="card">
-                    <div class="card-head">
-                        <input type="checkbox">
-                        <span class="card-title">Build task board page</span>
-                    </div>
-                    <p class="meta"><strong>Overdue</strong> &middot; Nov 18, 9:00 AM</p>
-                    <p>Priority: High</p>
-                    <span class="tag">Frontend</span>
-                    <p>Assigned: Osama</p>
-                </article>
-
-                <article class="card">
-                    <div class="card-head">
-                        <input type="checkbox">
-                        <span class="card-title">Add login screen</span>
-                    </div>
-                    <p class="meta">Due Dec 2, 3:00 PM</p>
-                    <p>Priority: Medium</p>
-                    <span class="tag">Frontend</span>
-                    <p>Assigned: Sara</p>
-                </article>
-            </section>
-
-            <section class="column" data-status="done">
-                <h2 class="column-title">Done</h2>
-
-                <article class="card card-done">
-                    <div class="card-head">
-                        <input type="checkbox" checked>
-                        <span class="card-title">Pick project topic</span>
-                    </div>
-                    <p class="meta">Due Nov 10</p>
-                    <p>Priority: Low</p>
-                    <span class="tag">Setup</span>
-                    <p>Assigned: Osama</p>
-                </article>
-
-                <article class="card card-done">
-                    <div class="card-head">
-                        <input type="checkbox" checked>
-                        <span class="card-title">Draw use case diagram</span>
-                    </div>
-                    <p class="meta">Due Nov 14</p>
-                    <p>Priority: Medium</p>
-                    <span class="tag">Docs</span>
-                    <p>Assigned: Omar</p>
-                </article>
-            </section>
+            {% endfor %}
         </main>
 
         <aside class="activity">

@@ -11,6 +11,10 @@
     gap: 16px;
 }
 
+.column {
+    min-height: 300px;
+}
+
 .column-title {
     font-size: 13px;
     margin: 0 0 12px;
