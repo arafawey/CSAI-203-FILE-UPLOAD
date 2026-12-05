@@ -1,0 +1,73 @@
+.overlay {
+    background: #d9d9d9;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.task-form {
+    width: 420px;
+    background: #fff;
+    border: 2px solid #222;
+    padding: 20px 24px;
+}
+
+.form-title {
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.task-form label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #222;
+    font-size: 13px;
+    margin-bottom: 12px;
+    background: #fff;
+}
+
+.task-form textarea {
+    height: 60px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.form-error {
+    border: 1px dashed #222;
+    padding: 6px 8px;
+    font-size: 12px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.form-actions .btn {
+    text-decoration: none;
+    color: #222;
+}
+
+.btn-save {
+    background: #222;
+    color: #fff;
+    border: 2px solid #222;
+    padding: 8px 12px;
+    font-size: 13px;
+    cursor: pointer;
+}

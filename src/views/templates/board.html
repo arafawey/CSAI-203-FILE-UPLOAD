@@ -23,7 +23,7 @@
                 <a href="#" class="admin-link">Admin</a>
             </div>
             <div class="app-bar-right">
-                <span class="user-name">Osama Shams</span>
+                <span class="user-name">{{ session.user_name }}</span>
                 <form action="/logout" method="post"><button class="btn">Sign out</button></form>
             </div>
         </header>
@@ -80,7 +80,7 @@
                         <form method="post" action="/tasks/{{ task.id }}/complete">
                             <input type="checkbox" onchange="this.form.submit()" {% if task.is_completed %}checked{% endif %}>
                         </form>
-                        <span class="card-title">{{ task.title }}</span>
+                        <a href="/tasks/{{ task.id }}/edit" class="card-title">{{ task.title }}</a>
                     </div>
                     <p class="meta">{% if task.due_date %}Due {{ task.due_date }} {{ task.due_time }}{% else %}No deadline{% endif %}</p>
                     <p>Priority: {{ task.priority }}</p>
@@ -88,6 +88,7 @@
                     <span class="tag">{{ tag }}</span>
                     {% endfor %}
                     <p>Assigned: {{ task.assigned_to }}</p>
+                    <a href="/tasks/{{ task.id }}/delete">Delete</a>
                 </article>
                 {% endfor %}
             </section>
@@ -106,7 +107,7 @@
         </div>
     </div>
 
-    <button class="add-btn" title="Add task">+</button>
+    <a href="/tasks/new" class="add-btn" title="Add task">+</a>
 
     <script src="/static/js/main.js"></script>
 </body>
