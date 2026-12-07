@@ -1,6 +1,6 @@
 .layout {
     display: grid;
-    grid-template-columns: 1fr 200px;
+    grid-template-columns: 1fr;
     gap: 16px;
     padding: 0 16px;
 }
