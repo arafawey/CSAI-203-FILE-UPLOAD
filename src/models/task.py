@@ -1,64 +1,153 @@
+"""
+Task Model.
+Represents one task card on the Kanban board.
+"""
+
 from datetime import datetime, timedelta
-from data import tasks
+
+VALID_STAGES = ["To Do", "In Progress", "Done"]
+VALID_PRIORITIES = ["High", "Medium", "Low"]
+VALID_REMINDERS = ["None", "15 minutes before", "1 hour before", "1 day before"]
 
 
-def get_task(task_id):
-    return tasks.get(task_id)
+class Task:
+    def __init__(
+        self,
+        id,
+        title,
+        desc="",
+        status="To Do",
+        priority="Medium",
+        due=None,
+        assignee=None,
+        tags=None,
+        due_time=None,
+        reminder="None",
+        completed=None,
+        user_id=None,
+    ):
+        self.id = id
+        self.title = title
+        self.desc = desc
+        self.status = status
+        self.priority = priority
+        self.due = due
+        self.due_time = due_time
+        self.assignee = assignee
+        self.user_id = user_id
 
+        if tags is not None:
+            self.tags = tags
+        else:
+            self.tags = []
 
-def delete_task(task_id):
-    tasks.pop(task_id, None)
+        if reminder is not None:
+            self.reminder = reminder
+        else:
+            self.reminder = "None"
 
+        if completed is not None:
+            self.completed = completed
+        else:
+            self.completed = (status == "Done")
 
-def get_tasks(search=""):
-    return {task_id: task for task_id, task in tasks.items() if search.lower() in task["title"].lower()}
+    # Mark task as Done, or Undo back to To Do
+    def toggle_done(self):
+        if self.completed:
+            self.completed = False
+            self.status = "To Do"
+        else:
+            self.completed = True
+            self.status = "Done"
 
+    # Change task column (To Do / In Progress / Done)
+    def change_stage(self, new_stage):
+        if new_stage not in VALID_STAGES:
+            raise ValueError("Invalid stage")
+        self.status = new_stage
+        if new_stage == "Done":
+            self.completed = True
+        else:
+            self.completed = False
 
-def toggle_complete(task_id):
-    task = tasks[task_id]
-    task["is_completed"] = not task["is_completed"]
-    task["stage"] = "Done" if task["is_completed"] else "In Progress"
+    # Update task details
+    def update(self, title, desc, status, priority, due, assignee, tags, due_time, reminder):
+        self.title = title
+        self.desc = desc
+        self.status = status
+        self.priority = priority
+        self.due = due
+        self.due_time = due_time
+        self.assignee = assignee
+        self.tags = tags
+        self.reminder = reminder
+        self.completed = (status == "Done")
 
+    # Turn due date + due time text into a datetime object
+    def get_due_datetime(self):
+        if not self.due:
+            return None
 
-def change_stage(task_id, stage):
-    tasks[task_id]["stage"] = stage
-    tasks[task_id]["is_completed"] = stage == "Done"
+        if self.due_time:
+            full_text = self.due + " " + self.due_time
+        else:
+            full_text = self.due + " 23:59"
 
+        try:
+            return datetime.strptime(full_text, "%Y-%m-%d %H:%M")
+        except ValueError:
+            return None
 
-def get_due_reminders():
-    now = datetime.now()
-    due = []
-    for task in tasks.values():
-        if task.get("reminder") and task["due_date"] and task["due_time"] and not task["is_completed"]:
-            deadline = datetime.strptime(task["due_date"] + " " + task["due_time"], "%Y-%m-%d %H:%M")
-            if deadline - timedelta(minutes=task["reminder"]) <= now < deadline:
-                due.append(task)
-    return due
+    # Check if the deadline already passed and task is not done
+    def is_overdue(self, now=None):
+        if self.completed:
+            return False
+        if not self.due:
+            return False
 
+        due_dt = self.get_due_datetime()
+        if due_dt is None:
+            return False
 
-def create_task(form):
-    task_id = max(tasks, default=0) + 1
-    tasks[task_id] = {
-        "id": task_id,
-        "title": form["title"],
-        "description": form["description"],
-        "due_date": form["due_date"],
-        "due_time": form["due_time"],
-        "priority": form["priority"],
-        "assigned_to": form.get("assigned_to", ""),
-        "stage": "To Do",
-        "is_completed": False,
-    }
+        if now is None:
+            now = datetime.now()
 
+        return due_dt < now
 
-def update_task(task_id, form):
-    tasks[task_id].update(
-        {
-            "title": form["title"],
-            "description": form["description"],
-            "due_date": form["due_date"],
-            "due_time": form["due_time"],
-            "priority": form["priority"],
-            "assigned_to": form.get("assigned_to", ""),
-        }
-    )
+    # Check if we should show the yellow reminder banner on the board
+    def is_due_soon(self, now=None):
+        if self.completed:
+            return False
+        if not self.due:
+            return False
+        if self.reminder == "None":
+            return False
+
+        due_dt = self.get_due_datetime()
+        if due_dt is None:
+            return False
+
+        if self.reminder == "15 minutes before":
+            gap = timedelta(minutes=15)
+        elif self.reminder == "1 hour before":
+            gap = timedelta(hours=1)
+        elif self.reminder == "1 day before":
+            gap = timedelta(days=1)
+        else:
+            return False
+
+        if now is None:
+            now = datetime.now()
+
+        alert_start = due_dt - gap
+        if alert_start <= now and now <= due_dt:
+            return True
+        return False
+
+    # Return deadline state name for HTML/CSS coloring
+    def get_deadline_status(self, now=None):
+        if not self.due:
+            return "none"
+        if self.is_overdue(now):
+            return "overdue"
+        return "upcoming"
