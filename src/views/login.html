@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Team Task Board</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="box center-box">
+        <h1>Team Task Board</h1>
+        <p class="gray">Sign in to manage your team tasks</p>
+
+        {% for msg in get_flashed_messages() %}
+            <div class="info-msg">{{ msg }}</div>
+        {% endfor %}
+
+        {% if error %}
+            <div class="error-msg">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('login_page') }}">
+            <label>Email</label>
+            <input type="email" name="email" value="{{ email }}" placeholder="name@example.com" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password" required>
+
+            <button type="submit" class="blue-btn full-btn">Sign in</button>
+        </form>
+
+        <hr>
+
+        <h2>Create an Account</h2>
+
+        {% if signup_error %}
+            <div class="error-msg">{{ signup_error }}</div>
+        {% endif %}
+
+        {% if signup_message %}
+            <div class="info-msg">{{ signup_message }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('signup_page') }}">
+            <label>Name</label>
+            <input type="text" name="name" value="{{ signup_name|default('') }}" placeholder="Your name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" value="{{ signup_email|default('') }}" placeholder="name@example.com" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="At least 4 characters" required>
+
+            <button type="submit" class="green-btn full-btn">Sign up</button>
+        </form>
+
+        <hr>
+        <p class="gray"><strong>Demo Accounts:</strong></p>
+        <p class="gray">Admin: osama@example.com / admin123</p>
+        <p class="gray">Member: sara@example.com / sara123</p>
+        <p class="gray">Member: omar@example.com / omar123</p>
+    </div>
+</body>
+</html>

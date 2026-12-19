@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>How to Use &amp; FAQ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div>
+            <a href="{{ url_for('board_page') }}" class="logo">Team Task Board</a>
+            <a href="{{ url_for('board_page') }}" class="nav-link">Back to Board</a>
+        </div>
+        <div>
+            <span class="user-name">{{ current_user.username }}</span>
+            <a href="{{ url_for('logout_page') }}" class="white-btn">Sign out</a>
+        </div>
+    </div>
+
+    <div class="small-area">
+        <div class="box">
+            <h1>How to Use &amp; FAQ</h1>
+            <h2>Quick Guide</h2>
+            <ol>
+                <li>Click the blue <strong>+</strong> button to add a new task.</li>
+                <li>Click a task title to view details, edit it, change its stage, or delete it.</li>
+                <li>Use the top bar to search, filter, and sort your tasks.</li>
+            </ol>
+
+            <h2>FAQ</h2>
+            <p><strong>How do reminders work?</strong> A yellow banner shows on the board when a task is due soon.</p>
+            <p><strong>Can I undo a completed task?</strong> Yes, click Undo on the card or in Task Details.</p>
+            <p><strong>Who can open Admin?</strong> Only administrator accounts.</p>
+        </div>
+    </div>
+</body>
+</html>

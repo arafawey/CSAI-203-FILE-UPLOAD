@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Team Task Board</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div>
+            <a href="{{ url_for('board_page') }}" class="logo">Team Task Board</a>
+            <a href="{{ url_for('board_page') }}" class="nav-link">Board</a>
+            <a href="{{ url_for('admin_page') }}" class="nav-link">Admin</a>
+        </div>
+        <div>
+            <span class="user-name">{{ current_user.username }}</span>
+            <a href="{{ url_for('logout_page') }}" class="white-btn">Sign out</a>
+        </div>
+    </div>
+
+    <div class="small-area">
+        {% if access_denied %}
+            <div class="box">
+                <div class="error-msg">Admins only! You cannot access this page.</div>
+                <a href="{{ url_for('board_page') }}" class="blue-btn">Back to Board</a>
+            </div>
+        {% else %}
+            {% for msg in get_flashed_messages() %}
+                <div class="info-msg">{{ msg }}</div>
+            {% endfor %}
+
+            <div class="box">
+                <h1>Administrator</h1>
+
+                <h2>Registered Users</h2>
+                <table class="simple-table">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                    </tr>
+                    {% for u in users %}
+                        <tr>
+                            <td>{{ u.username }}</td>
+                            <td>{{ u.email }}</td>
+                            <td>{{ u.role }}</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+
+                <h2>Application Settings</h2>
+                <form method="POST" action="{{ url_for('admin_page') }}">
+                    <p>
+                        <input type="checkbox" name="play_alert_sound" {% if play_sound %}checked{% endif %}>
+                        Play alert sound for reminders
+                    </p>
+                    <button type="submit" class="blue-btn">Save settings</button>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Confirm Delete</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="box center-box">
+        <h1>Delete this task?</h1>
+        <p class="gray">
+            "<strong>{{ task.title }}</strong>" will be permanently removed. This cannot be undone.
+        </p>
+
+        <div class="row-between top-gap">
+            <a href="{{ url_for('task_details', task_id=task.id) }}" class="white-btn">Cancel</a>
+            <form method="POST" action="{{ url_for('delete_task', task_id=task.id) }}">
+                <button type="submit" class="red-btn">Delete</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

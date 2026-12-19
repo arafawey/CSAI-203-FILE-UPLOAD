@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Kanban Board - Team Task Board</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div>
+            <a href="{{ url_for('board_page') }}" class="logo">Team Task Board</a>
+            <a href="{{ url_for('help_page') }}" class="nav-link">How to Use &amp; FAQ</a>
+            {% if current_user.is_admin() %}
+                <a href="{{ url_for('admin_page') }}" class="nav-link">Admin</a>
+            {% endif %}
+        </div>
+        <div>
+            <span class="user-name">{{ current_user.username }}</span>
+            <a href="{{ url_for('logout_page') }}" class="white-btn">Sign out</a>
+        </div>
+    </div>
+
+    <div class="main-area">
+        {% for msg in get_flashed_messages() %}
+            <div class="info-msg">{{ msg }}</div>
+        {% endfor %}
+
+        <!-- Reminder Banner -->
+        {% for r_task in reminders %}
+            <div class="reminder-msg">
+                <strong>Reminder:</strong> "{{ r_task.title }}" is due soon ({{ r_task.due }}).
+                {% if play_sound %}
+                    <span class="sound-pill">Sound Alert ON</span>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <!-- Search & Filter Bar -->
+        <form method="GET" action="{{ url_for('board_page') }}" class="box filter-bar">
+            <input type="text" name="search" value="{{ search }}" placeholder="Search tasks by title...">
+
+            <select name="status">
+                <option value="All" {% if status == 'All' %}selected{% endif %}>Status: All</option>
+                <option value="To Do" {% if status == 'To Do' %}selected{% endif %}>To Do</option>
+                <option value="In Progress" {% if status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                <option value="Done" {% if status == 'Done' %}selected{% endif %}>Done</option>
+            </select>
+
+            <select name="priority">
+                <option value="All" {% if priority == 'All' %}selected{% endif %}>Priority: All</option>
+                <option value="High" {% if priority == 'High' %}selected{% endif %}>High</option>
+                <option value="Medium" {% if priority == 'Medium' %}selected{% endif %}>Medium</option>
+                <option value="Low" {% if priority == 'Low' %}selected{% endif %}>Low</option>
+            </select>
+
+            <select name="tag">
+                <option value="All" {% if tag == 'All' %}selected{% endif %}>Tag: All</option>
+                {% for t_name in all_tags %}
+                    <option value="{{ t_name }}" {% if tag == t_name %}selected{% endif %}>{{ t_name }}</option>
+                {% endfor %}
+            </select>
+
+            <select name="sort_by">
+                <option value="due" {% if sort_by == 'due' %}selected{% endif %}>Sort: Due date</option>
+                <option value="priority" {% if sort_by == 'priority' %}selected{% endif %}>Sort: Priority</option>
+                <option value="title" {% if sort_by == 'title' %}selected{% endif %}>Sort: Title</option>
+            </select>
+
+            <button type="submit" class="blue-btn">Apply</button>
+            <a href="{{ url_for('board_page') }}" class="white-btn">Reset</a>
+        </form>
+
+        <!-- 3 Kanban Columns -->
+        <div class="columns-row">
+            {% for stage_name, stage_tasks in columns.items() %}
+                <div class="column">
+                    <div class="row-between">
+                        <h2>{{ stage_name }}</h2>
+                        <span class="badge">{{ stage_tasks|length }}</span>
+                    </div>
+
+                    {% if stage_tasks|length == 0 %}
+                        <p class="gray">No tasks here.</p>
+                    {% endif %}
+
+                    {% for task in stage_tasks %}
+                        <div class="card {% if task.completed %}done-card{% endif %}">
+                            <div class="row-between">
+                                <a href="{{ url_for('task_details', task_id=task.id) }}" class="task-title">
+                                    {% if task.completed %}&#10004; {% endif %}{{ task.title }}
+                                </a>
+                                <span class="prio prio-{{ task.priority|lower }}">{{ task.priority }}</span>
+                            </div>
+
+                            <p class="small-text">
+                                {% set dl = task.get_deadline_status() %}
+                                {% if dl == 'overdue' %}
+                                    <span class="red-text">Overdue: {{ task.due }}</span>
+                                {% elif dl == 'upcoming' %}
+                                    <span class="blue-text">Due: {{ task.due }}</span>
+                                {% else %}
+                                    <span class="gray">No deadline</span>
+                                {% endif %}
+                            </p>
+
+                            {% if task.tags %}
+                                <div class="tags-row">
+                                    {% for tg in task.tags %}
+                                        <span class="tag">{{ tg }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+
+                            <div class="row-between card-footer">
+                                <span class="gray">Assigned: {{ task.assignee }}</span>
+                                <div class="actions">
+                                    <form method="POST" action="{{ url_for('toggle_task', task_id=task.id) }}">
+                                        <input type="hidden" name="next" value="board">
+                                        <button type="submit" class="text-btn">
+                                            {% if task.completed %}Undo{% else %}Complete{% endif %}
+                                        </button>
+                                    </form>
+                                    <a href="{{ url_for('task_details', task_id=task.id) }}" class="text-btn">Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="box activity-section">
+            <h3>Recent Activity</h3>
+            {% if recent_activity %}
+                <ul class="activity-list">
+                    {% for item in recent_activity %}
+                        <li class="row-between">
+                            <span>{{ item.message }}</span>
+                            <span class="gray">{{ item.createdAt }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="gray">No activity yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Floating "+" Button -->
+    <a href="{{ url_for('create_task') }}" class="plus-btn" title="New Task">+</a>
+</body>
+</html>

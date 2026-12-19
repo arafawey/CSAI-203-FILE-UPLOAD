@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ task.title }} - Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div>
+            <a href="{{ url_for('board_page') }}" class="logo">Team Task Board</a>
+            <a href="{{ url_for('board_page') }}" class="nav-link">Back to Board</a>
+        </div>
+        <div>
+            <span class="user-name">{{ current_user.username }}</span>
+            <a href="{{ url_for('logout_page') }}" class="white-btn">Sign out</a>
+        </div>
+    </div>
+
+    <div class="small-area">
+        {% for msg in get_flashed_messages() %}
+            <div class="info-msg">{{ msg }}</div>
+        {% endfor %}
+
+        <div class="box">
+            <h1 class="{% if task.completed %}strike{% endif %}">{{ task.title }}</h1>
+            <p>{{ task.desc if task.desc else 'No description provided.' }}</p>
+
+            <table class="simple-table">
+                <tr>
+                    <th>Due Date</th>
+                    <td>
+                        {% if task.due %}
+                            {{ task.due }}{% if task.due_time %} at {{ task.due_time }}{% endif %}
+                            {% if task.is_overdue() %} <span class="red-text">(Overdue)</span>{% endif %}
+                        {% else %}
+                            No deadline
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <th>Priority</th>
+                    <td><span class="prio prio-{{ task.priority|lower }}">{{ task.priority }}</span></td>
+                </tr>
+                <tr>
+                    <th>Stage</th>
+                    <td>{{ task.status }}</td>
+                </tr>
+                <tr>
+                    <th>Assigned To</th>
+                    <td>{{ task.assignee }}</td>
+                </tr>
+                <tr>
+                    <th>Reminder</th>
+                    <td>{{ task.reminder }}</td>
+                </tr>
+                <tr>
+                    <th>Tags</th>
+                    <td>
+                        {% if task.tags %}
+                            {% for tg in task.tags %}
+                                <span class="tag">{{ tg }}</span>
+                            {% endfor %}
+                        {% else %}
+                            None
+                        {% endif %}
+                    </td>
+                </tr>
+            </table>
+
+            <!-- Move Stage -->
+            <form method="POST" action="{{ url_for('change_stage', task_id=task.id) }}" class="move-form">
+                <input type="hidden" name="next" value="details">
+                <strong>Move Stage:</strong>
+                <select name="stage">
+                    {% for st in stages %}
+                        <option value="{{ st }}" {% if task.status == st %}selected{% endif %}>{{ st }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="white-btn">Move</button>
+            </form>
+
+            <!-- Buttons -->
+            <div class="row-between top-gap">
+                <form method="POST" action="{{ url_for('toggle_task', task_id=task.id) }}">
+                    <input type="hidden" name="next" value="details">
+                    <button type="submit" class="green-btn">
+                        {% if task.completed %}Undo Complete{% else %}Mark as Complete{% endif %}
+                    </button>
+                </form>
+                <div>
+                    <a href="{{ url_for('edit_task', task_id=task.id) }}" class="blue-btn">Edit</a>
+                    <a href="{{ url_for('delete_task', task_id=task.id) }}" class="red-btn">Delete</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
