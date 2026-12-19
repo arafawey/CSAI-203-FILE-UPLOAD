@@ -1,0 +1,15 @@
+.git/
+.github/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+venv/
+.venv/
+.env
+tests/
+docs/
+deployment/
+*.zip
+*.pdf
