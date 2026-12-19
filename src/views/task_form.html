@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% if mode == 'edit' %}Edit Task{% else %}New Task{% endif %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div><a href="{{ url_for('board_page') }}" class="logo">Team Task Board</a></div>
+        <div>
+            <span class="user-name">{{ current_user.username }}</span>
+            <a href="{{ url_for('logout_page') }}" class="white-btn">Sign out</a>
+        </div>
+    </div>
+
+    <div class="small-area">
+        <div class="box">
+            <h1>{% if mode == 'edit' %}Edit Task{% else %}New Task{% endif %}</h1>
+
+            {% if error %}
+                <div class="error-msg">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST"
+                  action="{% if mode == 'edit' %}{{ url_for('edit_task', task_id=task.id) }}{% else %}{{ url_for('create_task') }}{% endif %}">
+
+                <label>Title (required)</label>
+                <input type="text" name="title" value="{{ form_data.title }}" placeholder="Task title">
+
+                <label>Description</label>
+                <textarea name="desc" rows="3" placeholder="Optional details">{{ form_data.desc }}</textarea>
+
+                <label>Due Date</label>
+                <input type="date" name="due" value="{{ form_data.due }}">
+
+                <label>Due Time</label>
+                <input type="time" name="due_time" value="{{ form_data.due_time }}">
+
+                <label>Priority</label>
+                <select name="priority">
+                    {% for p in priorities %}
+                        <option value="{{ p }}" {% if form_data.priority == p %}selected{% endif %}>{{ p }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Kanban Stage</label>
+                <select name="status">
+                    {% for st in stages %}
+                        <option value="{{ st }}" {% if form_data.status == st %}selected{% endif %}>{{ st }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Assign To</label>
+                <select name="assignee">
+                    {% for u in users %}
+                        <option value="{{ u.username }}" {% if form_data.assignee == u.username %}selected{% endif %}>{{ u.username }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Reminder</label>
+                <select name="reminder">
+                    {% for rem in reminders %}
+                        <option value="{{ rem }}" {% if form_data.reminder == rem %}selected{% endif %}>{{ rem }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Tags (comma separated)</label>
+                <input type="text" name="tags" value="{{ form_data.tags }}" placeholder="Docs, Backend">
+
+                <div class="row-between top-gap">
+                    <a href="{{ url_for('board_page') }}" class="white-btn">Cancel</a>
+                    <button type="submit" class="blue-btn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

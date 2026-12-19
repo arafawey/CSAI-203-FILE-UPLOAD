@@ -1,0 +1,374 @@
+/* Page background and font */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f5f8;
+    color: #222;
+    margin: 0;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+/* Top navigation bar */
+.navbar {
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2563eb;
+    margin-right: 18px;
+}
+
+.nav-link {
+    color: #333;
+    margin-right: 14px;
+    font-weight: bold;
+}
+
+.user-name {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* Main containers */
+.main-area {
+    width: 92%;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+.small-area {
+    width: 92%;
+    max-width: 700px;
+    margin: 25px auto;
+}
+
+.box {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.center-box {
+    width: 350px;
+    margin: 70px auto;
+}
+
+/* Forms */
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+    margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* Buttons */
+.blue-btn {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.red-btn {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.green-btn {
+    background-color: #16a34a;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.white-btn {
+    background-color: white;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 7px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.text-btn {
+    background: none;
+    border: none;
+    color: #2563eb;
+    cursor: pointer;
+    font-size: 13px;
+    padding: 0;
+}
+
+.full-btn {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Messages */
+.error-msg {
+    background-color: #fee2e2;
+    color: #991b1b;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+}
+
+.info-msg {
+    background-color: #e0f2fe;
+    color: #075985;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+}
+
+.reminder-msg {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 14px;
+}
+
+.sound-pill {
+    background-color: #fde68a;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-left: 8px;
+}
+
+/* Filter bar */
+.filter-bar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 18px;
+    padding: 12px;
+}
+
+.filter-bar input,
+.filter-bar select {
+    width: auto;
+    flex: 1;
+}
+
+/* Kanban 3 columns */
+.columns-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.column {
+    background-color: #e8ecf2;
+    border-radius: 8px;
+    padding: 12px;
+    width: 32%;
+    min-height: 280px;
+}
+
+.row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.badge {
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 12px;
+}
+
+/* Task cards */
+.card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.done-card {
+    background-color: #f8fafc;
+}
+
+.done-card .task-title,
+.strike {
+    text-decoration: line-through;
+    color: #777;
+}
+
+.task-title {
+    font-weight: bold;
+    color: #222;
+}
+
+.small-text {
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+.gray {
+    color: #666;
+    font-size: 13px;
+}
+
+.red-text {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.blue-text {
+    color: #1d4ed8;
+}
+
+/* Priority colors */
+.prio {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.prio-high {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.prio-medium {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.prio-low {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+/* Tags */
+.tags-row {
+    margin-bottom: 8px;
+}
+
+.tag {
+    display: inline-block;
+    background-color: #e2e8f0;
+    color: #333;
+    font-size: 12px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-right: 4px;
+}
+
+.card-footer {
+    border-top: 1px solid #eee;
+    padding-top: 8px;
+    margin-top: 6px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Tables & forms inside Details / Admin */
+.simple-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+}
+
+.simple-table th,
+.simple-table td {
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+.move-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.move-form select {
+    width: 180px;
+}
+
+.top-gap {
+    margin-top: 18px;
+}
+
+/* Activity box */
+.activity-section {
+    margin-top: 20px;
+}
+
+.activity-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.activity-list li {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+/* Floating "+" button */
+.plus-btn {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 52px;
+    height: 52px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 30px;
+    text-align: center;
+    line-height: 50px;
+    border-radius: 50%;
+}
