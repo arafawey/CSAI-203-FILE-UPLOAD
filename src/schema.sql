@@ -1,0 +1,59 @@
+-- MySQL Tables for Team Task & Kanban Management System
+
+CREATE DATABASE IF NOT EXISTS kanban_db;
+USE kanban_db;
+
+CREATE TABLE IF NOT EXISTS users (
+    userID INT AUTO_INCREMENT PRIMARY KEY,
+    userName VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'user'
+);
+
+CREATE TABLE IF NOT EXISTS tasks (
+    taskID INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    description TEXT,
+    dueDate VARCHAR(20),
+    dueTime VARCHAR(10),
+    priority VARCHAR(20) NOT NULL DEFAULT 'Medium',
+    stage VARCHAR(30) NOT NULL DEFAULT 'To Do',
+    reminder VARCHAR(50) DEFAULT 'None',
+    isCompleted INT NOT NULL DEFAULT 0,
+    assignedUser VARCHAR(100),
+    userID INT,
+    FOREIGN KEY (userID) REFERENCES users(userID) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS tags (
+    tagID INT AUTO_INCREMENT PRIMARY KEY,
+    tagName VARCHAR(60) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS task_tags (
+    taskID INT NOT NULL,
+    tagID INT NOT NULL,
+    PRIMARY KEY (taskID, tagID),
+    FOREIGN KEY (taskID) REFERENCES tasks(taskID) ON DELETE CASCADE,
+    FOREIGN KEY (tagID) REFERENCES tags(tagID) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS reminders (
+    reminderID INT AUTO_INCREMENT PRIMARY KEY,
+    reminderTime VARCHAR(50) NOT NULL,
+    alertSound INT NOT NULL DEFAULT 1,
+    taskID INT NOT NULL,
+    FOREIGN KEY (taskID) REFERENCES tasks(taskID) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS activity_logs (
+    logID INT AUTO_INCREMENT PRIMARY KEY,
+    message VARCHAR(255) NOT NULL,
+    createdAt VARCHAR(30) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS app_settings (
+    settingKey VARCHAR(100) PRIMARY KEY,
+    settingValue VARCHAR(100) NOT NULL
+);
