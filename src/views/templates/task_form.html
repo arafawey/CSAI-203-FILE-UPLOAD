@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ heading }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/task-form.css">
+</head>
+
+<body class="overlay">
+    <form method="post" class="task-form">
+        <h2 class="form-title">{{ heading }}</h2>
+
+        <label for="title">Title (required)</label>
+        <input type="text" id="title" name="title" placeholder="Task title" value="{{ task.title }}">
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" placeholder="Optional details">{{ task.description }}</textarea>
+
+        <div class="form-row">
+            <div>
+                <label for="due_date">Due date</label>
+                <input type="date" id="due_date" name="due_date" value="{{ task.due_date }}">
+            </div>
+            <div>
+                <label for="due_time">Due time</label>
+                <input type="time" id="due_time" name="due_time" value="{{ task.due_time }}">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div>
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority">
+                    {% for p in ["High", "Medium", "Low"] %}
+                    <option {% if task.priority == p %}selected{% endif %}>{{ p }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="assigned_to">Assign to</label>
+                <select id="assigned_to" name="assigned_to">
+                    {% for user in users %}
+                    <option {% if task.assigned_to == user.name %}selected{% endif %}>{{ user.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        {% if error %}
+        <p class="form-error">{{ error }}</p>
+        {% endif %}
+
+        <div class="form-actions">
+            <a href="/board" class="btn">Cancel</a>
+            <button type="submit" class="btn-save">Save</button>
+        </div>
+    </form>
+</body>
+
+</html>
